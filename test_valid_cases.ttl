@@ -1,0 +1,43 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix bconx: <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#> .
+@prefix ncit: <http://purl.obolibrary.org/obo/NCIT_> .
+@prefix t: <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-test#> .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-test> a owl:Ontology ;
+    rdfs:comment "Ten clinically valid cases. Load with BCON.owl: HermiT reports the ontology inconsistent. Load with BCON-Extended.ttl: consistent."@en .
+
+t:case01 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Chemotherapy>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Chemotherapy recorded as a breast cancer treatment"@en .
+
+t:case02 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Targeted_Therapy>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Targeted therapy (e.g. trastuzumab) recorded as a treatment"@en .
+
+t:case03 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mastectomy>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Surgery> ;
+    rdfs:label "Mastectomy recorded as a surgery"@en .
+
+t:case04 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Male_Breast_Cancer>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Ductal_Carcinoma> ;
+    rdfs:label "Male patient with invasive ductal carcinoma"@en .
+
+t:case05 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Recurrent_Breast_Cancer>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Lobular_Carcinoma> ;
+    rdfs:label "Recurrent invasive lobular carcinoma"@en .
+
+t:case06 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Inflammatory_Breast_Cancer>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Ductal_Carcinoma> ;
+    rdfs:label "Inflammatory breast cancer of ductal histology"@en .
+
+t:case07 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Luminal_B>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#HER2-positive> ;
+    rdfs:label "Luminal B tumour that is HER2-positive"@en .
+
+t:case08 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Basal-like>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Triple-negative> ;
+    rdfs:label "Basal-like tumour that is triple-negative"@en .
+
+t:case09 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Ductal_Carcinoma>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Luminal_A> ;
+    rdfs:label "Invasive ductal carcinoma of Luminal A subtype"@en .
+
+t:case10 a owl:NamedIndividual, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Ductal_Carcinoma>, <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> ;
+    rdfs:label "Metastatic invasive ductal carcinoma"@en .

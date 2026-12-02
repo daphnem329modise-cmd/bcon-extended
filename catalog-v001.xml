@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext" uri="BCON-Extended.ttl"/>
+</catalog>

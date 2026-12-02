@@ -1,0 +1,565 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix bconx: <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#> .
+@prefix ncit: <http://purl.obolibrary.org/obo/NCIT_> .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext> a owl:Ontology ;
+    dcterms:title "BCON-Extended: a corrected and extended Breast Cancer Ontology for carcinoma data integration"@en ;
+    dcterms:description "Derived from BCON v1.0 (Hui Zong, 2024, BioPortal). Keeps all 66 original BCON class IRIs, corrects modelling errors (see skos:changeNote, codes FIX-1 to FIX-8), adds labels, standards mappings (NCIt, LOINC, ICD-O-3), an upper level, object and data properties, and a patient-data layer used by the OncoKG knowledge graph."@en ;
+    prov:wasDerivedFrom <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    owl:versionInfo "1.0" .
+
+bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology code"@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Age> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Age"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Alcohol_Consumption> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Alcohol Consumption"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Basal-like> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Intrinsic_Molecular_Subtype> ;
+    rdfs:label "Basal-like"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-7: grouped under Intrinsic_Molecular_Subtype; disjoint only with other intrinsic subtypes."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Bone_Metastasis> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> ;
+    rdfs:label "Bone Metastasis"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Brain_Metastasis> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> ;
+    rdfs:label "Brain Metastasis"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Disease> ;
+    rdfs:label "Breast Cancer"@en ;
+    skos:closeMatch ncit:C4872 ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Clinical_Attribute> ;
+    rdfs:label "Breast Cancer Biomarker"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Clinical_Attribute; a breast cancer biomarker is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> ;
+    rdfs:label "Breast Cancer Metastasis"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Prevention> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> ;
+    rdfs:label "Breast Cancer Prevention"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Health_Care_Activity; a breast cancer prevention is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Clinical_Attribute> ;
+    rdfs:label "Breast cancer risk factor"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Clinical_Attribute; a breast cancer risk factors is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> ;
+    rdfs:label "Breast Cancer Screening"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Health_Care_Activity; a breast cancer screening is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Clinical_Attribute> ;
+    rdfs:label "Breast Cancer Stage"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Clinical_Attribute; a breast cancer stage is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Subtype> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> ;
+    rdfs:label "Breast Cancer Subtype"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> ;
+    rdfs:label "Breast Cancer Treatment"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Health_Care_Activity; a breast cancer treatment is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Type> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> ;
+    rdfs:label "Breast Cancer Type"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Reconstruction> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> ;
+    rdfs:label "Breast Reconstruction"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Health_Care_Activity; a breast reconstruction is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Self-Examination> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ;
+    rdfs:label "Breast Self-Examination"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Tissue> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Anatomical_Entity> ;
+    rdfs:label "Breast Tissue"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-2: moved from Breast_Cancer to Anatomical_Entity; a breast tissue is not a kind of breast cancer."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Chemoprevention> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Prevention> ;
+    rdfs:label "Chemoprevention"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Chemotherapy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Chemotherapy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Claudin-low> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Intrinsic_Molecular_Subtype> ;
+    rdfs:label "Claudin-low"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-7: grouped under Intrinsic_Molecular_Subtype; disjoint only with other intrinsic subtypes."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Clinical_Breast_Examination> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ;
+    rdfs:label "Clinical Breast Examination"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Connective_Tissue> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Tissue> ;
+    rdfs:label "Connective Tissue"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ductal_Carcinoma_In_Situ> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Type> ;
+    rdfs:label "Ductal Carcinoma In Situ"@en ;
+    skos:exactMatch ncit:C2924 ;
+    bconx:icdo3Morphology "8500/2" ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ductal_Tissue> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Tissue> ;
+    rdfs:label "Ductal Tissue"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Family_History> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Family History"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Genetic_Mutations_(e.g.,_BRCA1,_BRCA2)> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Germline genetic mutation"@en ;
+    skos:example "BRCA1 mutation"@en ;
+    skos:example "BRCA2 mutation"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-6: the example ('BRCA1, BRCA2') was embedded in the class name; moved to skos:example and a clean rdfs:label added. IRI kept for backward compatibility."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Genomic_Alterations_(e.g.,_TP53_mutation)> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> ;
+    rdfs:label "Tumour genomic alteration"@en ;
+    skos:example "TP53 mutation"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-6: the example ('TP53 mutation') was embedded in the class name; moved to skos:example and a clean rdfs:label added. IRI kept for backward compatibility."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#HER2-positive> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Receptor_Defined_Subtype> ;
+    rdfs:label "HER2-positive"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-7: grouped under Receptor_Defined_Subtype (ER/PR/HER2 immunohistochemistry); no longer disjoint with intrinsic subtypes."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#HER2_Expression> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> ;
+    rdfs:label "HER2 Expression"@en ;
+    skos:closeMatch <http://loinc.org/rdf/85319-2> ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormonal_Factors_(e.g.,_early_menstruation,_late_menopause)> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Hormonal factor"@en ;
+    skos:example "early menstruation"@en ;
+    skos:example "late menopause"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-6: the example ('early menstruation, late menopause') was embedded in the class name; moved to skos:example and a clean rdfs:label added. IRI kept for backward compatibility."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Receptor_Status_(ER,_PR)> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> ;
+    rdfs:label "Hormone receptor status"@en ;
+    skos:example "oestrogen receptor (ER) status"@en ;
+    skos:example "progesterone receptor (PR) status"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-6: the example ('ER, PR') was embedded in the class name; moved to skos:example and a clean rdfs:label added. IRI kept for backward compatibility."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Replacement_Therapy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Hormone Replacement Therapy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Therapy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Hormone Therapy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Immunotherapy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Immunotherapy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Inflammatory_Breast_Cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> ;
+    rdfs:label "Inflammatory Breast Cancer"@en ;
+    skos:exactMatch ncit:C4001 ;
+    bconx:icdo3Morphology "8530/3" ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-4: moved out of Breast_Cancer_Type and removed from the histological-type disjointness axiom; it describes patient sex, disease course or clinical presentation, not histology, and co-occurs with ductal or lobular histology."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Ductal_Carcinoma> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Type> ;
+    rdfs:label "Invasive ductal carcinoma (invasive breast carcinoma of no special type)"@en ;
+    skos:exactMatch ncit:C4194 ;
+    bconx:icdo3Morphology "8500/3" ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Lobular_Carcinoma> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Type> ;
+    rdfs:label "Invasive Lobular Carcinoma"@en ;
+    skos:exactMatch ncit:C7950 ;
+    bconx:icdo3Morphology "8520/3" ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ki-67_Proliferation_Index> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> ;
+    rdfs:label "Ki-67 Proliferation Index"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lifestyle_Modifications> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Prevention> ;
+    rdfs:label "Lifestyle Modifications"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Liver_Metastasis> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> ;
+    rdfs:label "Liver Metastasis"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lobular_Tissue> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Tissue> ;
+    rdfs:label "Lobular Tissue"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Luminal_A> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Intrinsic_Molecular_Subtype> ;
+    rdfs:label "Luminal A"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-7: grouped under Intrinsic_Molecular_Subtype; disjoint only with other intrinsic subtypes."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Luminal_B> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Intrinsic_Molecular_Subtype> ;
+    rdfs:label "Luminal B"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-7: grouped under Intrinsic_Molecular_Subtype; disjoint only with other intrinsic subtypes."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lumpectomy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Surgery> ;
+    rdfs:label "Lumpectomy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-3: now a subclass of Surgery (was disjoint with Surgery)."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lung_Metastasis> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> ;
+    rdfs:label "Lung Metastasis"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lymph_Node_Metastasis> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Metastasis> ;
+    rdfs:label "Lymph Node Metastasis"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Magnetic_Resonance_Imaging_(MRI)> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ;
+    rdfs:label "Breast MRI"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-6: the example ('MRI') was embedded in the class name; moved to skos:example and a clean rdfs:label added. IRI kept for backward compatibility."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Male_Breast_Cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> ;
+    rdfs:label "Male Breast Cancer"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-4: moved out of Breast_Cancer_Type and removed from the histological-type disjointness axiom; it describes patient sex, disease course or clinical presentation, not histology, and co-occurs with ductal or lobular histology."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mammography> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ;
+    rdfs:label "Mammography"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mastectomy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Surgery> ;
+    rdfs:label "Mastectomy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-3: now a subclass of Surgery (was disjoint with Surgery)."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Metaplastic_Breast_Cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Type> ;
+    rdfs:label "Metaplastic Breast Cancer"@en ;
+    skos:closeMatch ncit:C5164 ;
+    bconx:icdo3Morphology "8575/3" ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Obesity> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
+    rdfs:label "Obesity"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Oncotype_DX_Score> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> ;
+    rdfs:label "Oncotype DX Score"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Radiation_Therapy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Radiation Therapy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Recurrent_Breast_Cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> ;
+    rdfs:label "Recurrent Breast Cancer"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-4: moved out of Breast_Cancer_Type and removed from the histological-type disjointness axiom; it describes patient sex, disease course or clinical presentation, not histology, and co-occurs with ductal or lobular histology."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Risk-reducing_Surgery> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Prevention> ;
+    rdfs:label "Risk-reducing Surgery"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_0_-_Carcinoma_in_situ> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> ;
+    rdfs:label "Stage 0 (carcinoma in situ)"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_III_-_Advanced_breast_cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> ;
+    rdfs:label "Stage III (locally advanced) breast cancer"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-5: label made explicit as locally advanced (Stage III)."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_II_-_Locally_advanced_breast_cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> ;
+    rdfs:label "Stage II breast cancer"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-5: the original name calls Stage II 'locally advanced'; in AJCC staging, locally advanced breast cancer corresponds mainly to Stage III. Label corrected; IRI kept for backward compatibility."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_IV_-_Metastatic_breast_cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> ;
+    rdfs:label "Stage IV (metastatic) breast cancer"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_I_-_Early-stage_breast_cancer> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> ;
+    rdfs:label "Stage I (early-stage) breast cancer"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Surgery> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Surgery"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Targeted_Therapy> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:label "Targeted Therapy"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Triple-negative> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Receptor_Defined_Subtype> ;
+    rdfs:label "Triple-negative"@en ;
+    skos:exactMatch ncit:C71732 ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
+    skos:changeNote "FIX-7: grouped under Receptor_Defined_Subtype (ER/PR/HER2 immunohistochemistry); no longer disjoint with intrinsic subtypes."@en .
+
+<http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ultrasound> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ;
+    rdfs:label "Ultrasound"@en ;
+    rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Anatomical_Entity> a owl:Class ;
+    rdfs:label "Anatomical entity"@en ;
+    skos:definition "A part of the body or tissue."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Biomarker_Target> a owl:Class ;
+    rdfs:label "Biomarker target (gene or protein)"@en ;
+    skos:definition "A gene or gene product whose status is measured as a biomarker (e.g. ESR1, PGR, ERBB2)."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Biospecimen> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient_Data_Entity> ;
+    rdfs:label "Biospecimen"@en ;
+    skos:definition "A sample of tissue or fluid taken from a patient."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Case> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient_Data_Entity> ;
+    rdfs:label "Case"@en ;
+    skos:definition "A record grouping the data of one patient episode in a source dataset."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Clinical_Attribute> a owl:Class ;
+    rdfs:label "Clinical attribute"@en ;
+    skos:definition "A measurable or observable characteristic of a patient or tumour (biomarker, stage, risk factor)."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Diagnosis> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient_Data_Entity> ;
+    rdfs:label "Diagnosis"@en ;
+    skos:definition "A clinical record stating the cancer diagnosed in a case, with its codes, stage and site."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Disease> a owl:Class ;
+    rdfs:label "Disease"@en ;
+    skos:definition "A pathological condition. Upper-level grouping added in BCON-Extended."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Drug> a owl:Class ;
+    rdfs:label "Drug"@en ;
+    skos:definition "A pharmacological agent used in cancer therapy."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Estrogen_Receptor_Status> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Receptor_Status_(ER,_PR)> ;
+    rdfs:label "Oestrogen receptor status"@en ;
+    skos:definition "The result of testing a breast tumour for oestrogen receptor expression."@en ;
+    skos:closeMatch <http://loinc.org/rdf/85337-4> .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> a owl:Class ;
+    rdfs:label "Health care activity"@en ;
+    skos:definition "A clinical intervention or procedure (treatment, screening, prevention, reconstruction)."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Intrinsic_Molecular_Subtype> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Subtype> ;
+    rdfs:label "Intrinsic (gene-expression) molecular subtype"@en ;
+    skos:definition "A breast cancer subtype defined by gene-expression profiling (e.g. PAM50)."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient> a owl:Class ;
+    rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient_Data_Entity> ;
+    rdfs:label "Patient"@en ;
+    skos:definition "A person whose cancer data are recorded."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient_Data_Entity> a owl:Class ;
+    rdfs:label "Patient data entity"@en ;
+    skos:definition "A record-level entity that carries patient data (patient, case, diagnosis, specimen)."@en .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Progesterone_Receptor_Status> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Receptor_Status_(ER,_PR)> ;
+    rdfs:label "Progesterone receptor status"@en ;
+    skos:definition "The result of testing a breast tumour for progesterone receptor expression."@en ;
+    skos:closeMatch <http://loinc.org/rdf/85339-0> .
+
+<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Receptor_Defined_Subtype> a owl:Class ;
+    rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Subtype> ;
+    rdfs:label "Receptor-defined (immunohistochemical) subtype"@en ;
+    skos:definition "A breast cancer subtype defined by ER, PR and HER2 immunohistochemistry results."@en .
+
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Age> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Alcohol_Consumption> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Family_History> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Replacement_Therapy> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Obesity> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Genetic_Mutations_(e.g.,_BRCA1,_BRCA2)> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormonal_Factors_(e.g.,_early_menstruation,_late_menopause)> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Bone_Metastasis> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Brain_Metastasis> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Liver_Metastasis> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lung_Metastasis> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lymph_Node_Metastasis> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Self-Examination> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Clinical_Breast_Examination> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mammography> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ultrasound> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Magnetic_Resonance_Imaging_(MRI)> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Chemoprevention> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lifestyle_Modifications> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Risk-reducing_Surgery> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Chemotherapy> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Therapy> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Immunotherapy> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Radiation_Therapy> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Targeted_Therapy> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Connective_Tissue> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ductal_Tissue> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lobular_Tissue> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ductal_Carcinoma_In_Situ> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Ductal_Carcinoma> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Lobular_Carcinoma> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Metaplastic_Breast_Cancer> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#HER2_Expression> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ki-67_Proliferation_Index> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Oncotype_DX_Score> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Genomic_Alterations_(e.g.,_TP53_mutation)> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Receptor_Status_(ER,_PR)> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lumpectomy> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mastectomy> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_0_-_Carcinoma_in_situ> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_III_-_Advanced_breast_cancer> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_II_-_Locally_advanced_breast_cancer> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_IV_-_Metastatic_breast_cancer> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Stage_I_-_Early-stage_breast_cancer> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Luminal_A> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Luminal_B> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Basal-like> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Claudin-low> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#HER2-positive> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Triple-negative> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Estrogen_Receptor_Status> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Progesterone_Receptor_Status> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Disease> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Clinical_Attribute> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Anatomical_Entity> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient_Data_Entity> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Drug> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Biomarker_Target> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ) .
+[] a owl:AllDisjointClasses ; owl:members ( <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Case> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Diagnosis> <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Biospecimen> ) .
+
+bconx:hasCase a owl:ObjectProperty ;
+    rdfs:label "has case"@en ;
+    rdfs:domain <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Patient> ;
+    rdfs:range <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Case> .
+
+bconx:hasDiagnosis a owl:ObjectProperty ;
+    rdfs:label "has diagnosis"@en ;
+    rdfs:range <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Diagnosis> .
+
+bconx:hasBiospecimen a owl:ObjectProperty ;
+    rdfs:label "has biospecimen"@en ;
+    rdfs:range <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Biospecimen> .
+
+bconx:hasStage a owl:ObjectProperty ;
+    rdfs:label "has stage"@en ;
+    rdfs:range <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Stage> .
+
+bconx:hasCarcinomaType a owl:ObjectProperty ;
+    rdfs:label "has carcinoma type"@en ;
+    rdfs:range <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer> .
+
+bconx:hasPrimarySite a owl:ObjectProperty ;
+    rdfs:label "has primary site"@en ;
+    rdfs:range <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Anatomical_Entity> .
+
+bconx:hasBiomarkerFinding a owl:ObjectProperty ;
+    rdfs:label "has biomarker finding"@en ;
+    rdfs:range <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> .
+
+bconx:aboutBiomarker a owl:ObjectProperty ;
+    rdfs:label "about biomarker"@en ;
+    rdfs:domain <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> ;
+    rdfs:range <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Biomarker_Target> .
+
+bconx:hasTreatmentOption a owl:ObjectProperty ;
+    rdfs:label "has treatment option"@en ;
+    rdfs:range <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> .
+
+bconx:usesDrug a owl:ObjectProperty ;
+    rdfs:label "uses drug"@en ;
+    rdfs:domain <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
+    rdfs:range <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Drug> .
+
+bconx:patientId a owl:DatatypeProperty ;
+    rdfs:label "patient identifier"@en .
+
+bconx:caseId a owl:DatatypeProperty ;
+    rdfs:label "case identifier"@en .
+
+bconx:ageAtDiagnosis a owl:DatatypeProperty ;
+    rdfs:label "age at diagnosis"@en .
+
+bconx:vitalStatus a owl:DatatypeProperty ;
+    rdfs:label "vital status"@en .
+
+bconx:hasMorphologyCode a owl:DatatypeProperty ;
+    rdfs:label "ICD-O-3 morphology code"@en .
+
+bconx:hasTopologyCode a owl:DatatypeProperty ;
+    rdfs:label "ICD-O-3 topography code"@en .
+
+bconx:biomarkerStatus a owl:DatatypeProperty ;
+    rdfs:label "biomarker status"@en .
+
+bconx:treatmentType a owl:DatatypeProperty ;
+    rdfs:label "treatment type"@en .
+
+bconx:drugName a owl:DatatypeProperty ;
+    rdfs:label "drug name"@en .
+
+bconx:stageLabel a owl:DatatypeProperty ;
+    rdfs:label "stage label"@en .
+
+bconx:hasLOINCCode a owl:DatatypeProperty ;
+    rdfs:label "LOINC code"@en .
+
+bconx:specimenType a owl:DatatypeProperty ;
+    rdfs:label "specimen type"@en .

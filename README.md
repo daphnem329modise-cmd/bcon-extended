@@ -12,7 +12,12 @@ A corrected and extended version of the **Breast Cancer Ontology (BCON) v1.0**, 
 - **An upper level:** Disease, Health care activity, Clinical attribute, Anatomical entity, Patient data entity, Drug, Biomarker target.
 - **A patient-data layer:** Patient, Case, Diagnosis, Biospecimen.
 - **10 object properties and 12 data properties.**
-- **Labels for all 81 classes**, plus mappings to NCIt (7), LOINC (3) and ICD-O-3 morphology codes (5).
+- **Labels for all 81 classes**, plus mappings to NCIt (7), SNOMED CT (18), LOINC (3) and ICD-O-3 morphology codes (5).
+
+## Versions
+
+- **v1.1** (3 Dec 2026): added 18 SNOMED CT mappings (13 exact, 5 close) for disease types, procedures and therapies.
+- **v1.0** (2 Dec 2026): first release.
 
 ## Files
 
@@ -38,6 +43,10 @@ Checked in Protégé 5.6 with the HermiT 1.4.3 reasoner:
 1. Download the files into one folder.
 2. In Protégé: **File > Open > `BCON-Extended.ttl`**.
 3. **Reasoner > HermiT > Start reasoner**.
+
+## SNOMED CT
+
+SNOMED CT concept identifiers are used under the SNOMED International licence terms. Users in non-member countries may need an affiliate licence to use SNOMED CT in production systems.
 
 ## Credit
 

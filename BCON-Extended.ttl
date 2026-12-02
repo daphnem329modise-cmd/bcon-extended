@@ -10,9 +10,9 @@
 
 <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext> a owl:Ontology ;
     dcterms:title "BCON-Extended: a corrected and extended Breast Cancer Ontology for carcinoma data integration"@en ;
-    dcterms:description "Derived from BCON v1.0 (Hui Zong, 2024, BioPortal). Keeps all 66 original BCON class IRIs, corrects modelling errors (see skos:changeNote, codes FIX-1 to FIX-8), adds labels, standards mappings (NCIt, LOINC, ICD-O-3), an upper level, object and data properties, and a patient-data layer used by the OncoKG knowledge graph."@en ;
+    dcterms:description "Derived from BCON v1.0 (Hui Zong, 2024, BioPortal). Keeps all 66 original BCON class IRIs, corrects modelling errors (see skos:changeNote, codes FIX-1 to FIX-8), adds labels, standards mappings (NCIt, SNOMED CT, LOINC, ICD-O-3), an upper level, object and data properties, and a patient-data layer used by the OncoKG knowledge graph."@en ;
     prov:wasDerivedFrom <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
-    owl:versionInfo "1.0" .
+    owl:versionInfo "1.1" .
 
 bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology code"@en .
 
@@ -46,6 +46,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Disease> ;
     rdfs:label "Breast Cancer"@en ;
     skos:closeMatch ncit:C4872 ;
+    skos:exactMatch <http://snomed.info/id/254837009> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Biomarker> a owl:Class ;
@@ -74,6 +75,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> a owl:Class ;
     rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> ;
     rdfs:label "Breast Cancer Screening"@en ;
+    skos:closeMatch <http://snomed.info/id/268547008> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-2: moved from Breast_Cancer to Health_Care_Activity; a breast cancer screening is not a kind of breast cancer."@en .
 
@@ -102,6 +104,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Reconstruction> a owl:Class ;
     rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Health_Care_Activity> ;
     rdfs:label "Breast Reconstruction"@en ;
+    skos:exactMatch <http://snomed.info/id/33496007> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-2: moved from Breast_Cancer to Health_Care_Activity; a breast reconstruction is not a kind of breast cancer."@en .
 
@@ -124,6 +127,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Chemotherapy> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
     rdfs:label "Chemotherapy"@en ;
+    skos:exactMatch <http://snomed.info/id/367336001> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
 
@@ -148,6 +152,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:label "Ductal Carcinoma In Situ"@en ;
     skos:exactMatch ncit:C2924 ;
     bconx:icdo3Morphology "8500/2" ;
+    skos:exactMatch <http://snomed.info/id/109889007> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ductal_Tissue> a owl:Class ;
@@ -158,6 +163,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Family_History> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Risk_Factors> ;
     rdfs:label "Family History"@en ;
+    skos:closeMatch <http://snomed.info/id/313102001> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Genetic_Mutations_(e.g.,_BRCA1,_BRCA2)> a owl:Class ;
@@ -211,12 +217,14 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Hormone_Therapy> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
     rdfs:label "Hormone Therapy"@en ;
+    skos:exactMatch <http://snomed.info/id/169413002> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Immunotherapy> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
     rdfs:label "Immunotherapy"@en ;
+    skos:exactMatch <http://snomed.info/id/76334006> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
 
@@ -225,6 +233,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:label "Inflammatory Breast Cancer"@en ;
     skos:exactMatch ncit:C4001 ;
     bconx:icdo3Morphology "8530/3" ;
+    skos:exactMatch <http://snomed.info/id/254840009> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-4: moved out of Breast_Cancer_Type and removed from the histological-type disjointness axiom; it describes patient sex, disease course or clinical presentation, not histology, and co-occurs with ductal or lobular histology."@en .
 
@@ -233,6 +242,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:label "Invasive ductal carcinoma (invasive breast carcinoma of no special type)"@en ;
     skos:exactMatch ncit:C4194 ;
     bconx:icdo3Morphology "8500/3" ;
+    skos:exactMatch <http://snomed.info/id/408643008> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Invasive_Lobular_Carcinoma> a owl:Class ;
@@ -240,6 +250,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:label "Invasive Lobular Carcinoma"@en ;
     skos:exactMatch ncit:C7950 ;
     bconx:icdo3Morphology "8520/3" ;
+    skos:exactMatch <http://snomed.info/id/278054005> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Ki-67_Proliferation_Index> a owl:Class ;
@@ -277,6 +288,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Lumpectomy> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Surgery> ;
     rdfs:label "Lumpectomy"@en ;
+    skos:exactMatch <http://snomed.info/id/392021009> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-3: now a subclass of Surgery (was disjoint with Surgery)."@en .
 
@@ -305,6 +317,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mammography> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Screening> ;
     rdfs:label "Mammography"@en ;
+    skos:exactMatch <http://snomed.info/id/71651007> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Mastectomy> a owl:Class ;
@@ -318,6 +331,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:label "Metaplastic Breast Cancer"@en ;
     skos:closeMatch ncit:C5164 ;
     bconx:icdo3Morphology "8575/3" ;
+    skos:exactMatch <http://snomed.info/id/763479005> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Obesity> a owl:Class ;
@@ -333,6 +347,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Radiation_Therapy> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
     rdfs:label "Radiation Therapy"@en ;
+    skos:closeMatch <http://snomed.info/id/108290001> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
 
@@ -377,11 +392,13 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Surgery> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
     rdfs:label "Surgery"@en ;
+    skos:closeMatch <http://snomed.info/id/387713003> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> .
 
 <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Targeted_Therapy> a owl:Class ;
     rdfs:subClassOf <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON#Breast_Cancer_Treatment> ;
     rdfs:label "Targeted Therapy"@en ;
+    skos:closeMatch <http://snomed.info/id/1255831008> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-1: parent changed from Breast_Reconstruction to Breast_Cancer_Treatment."@en .
 
@@ -389,6 +406,7 @@ bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label "ICD-O-3 morphology 
     rdfs:subClassOf <https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext#Receptor_Defined_Subtype> ;
     rdfs:label "Triple-negative"@en ;
     skos:exactMatch ncit:C71732 ;
+    skos:exactMatch <http://snomed.info/id/706970001> ;
     rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;
     skos:changeNote "FIX-7: grouped under Receptor_Defined_Subtype (ER/PR/HER2 immunohistochemistry); no longer disjoint with intrinsic subtypes."@en .
 

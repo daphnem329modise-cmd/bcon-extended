@@ -151,7 +151,7 @@ change[B("Stage_III_-_Advanced_breast_cancer")].append("FIX-5: label made explic
 fixlog.append(("FIX-5", "Stage II is named 'Locally advanced breast cancer'; locally advanced disease corresponds mainly to Stage III.",
                "Corrected the rdfs:label of Stage II and Stage III; kept the original IRIs.", 2))
 fixlog.append(("FIX-6", "No class has a label, definition or link to a standard terminology; five class names embed examples (e.g. 'Genetic_Mutations_(e.g.,_BRCA1,_BRCA2)').",
-               "Added rdfs:label to every class, skos:example for embedded examples, NCIt/LOINC mappings and ICD-O-3 morphology codes where verified.", 66))
+               "Added rdfs:label to every class, skos:example for embedded examples, NCIt, SNOMED CT and LOINC mappings and ICD-O-3 morphology codes where verified.", 66))
 
 examples = {"Genetic_Mutations_(e.g.,_BRCA1,_BRCA2)": ["BRCA1 mutation", "BRCA2 mutation"],
             "Genomic_Alterations_(e.g.,_TP53_mutation)": ["TP53 mutation"],
@@ -164,6 +164,14 @@ exact = {"Invasive_Ductal_Carcinoma": "C4194", "Invasive_Lobular_Carcinoma": "C7
 close = {"Breast_Cancer": "C4872", "Metaplastic_Breast_Cancer": "C5164"}
 icdo = {"Invasive_Ductal_Carcinoma": "8500/3", "Invasive_Lobular_Carcinoma": "8520/3", "Ductal_Carcinoma_In_Situ": "8500/2",
         "Inflammatory_Breast_Cancer": "8530/3", "Metaplastic_Breast_Cancer": "8575/3"}
+SCT = "http://snomed.info/id/"
+sct_exact = {"Breast_Cancer": "254837009", "Invasive_Ductal_Carcinoma": "408643008", "Invasive_Lobular_Carcinoma": "278054005",
+             "Ductal_Carcinoma_In_Situ": "109889007", "Inflammatory_Breast_Cancer": "254840009", "Triple-negative": "706970001",
+             "Metaplastic_Breast_Cancer": "763479005", "Mammography": "71651007", "Lumpectomy": "392021009",
+             "Chemotherapy": "367336001", "Hormone_Therapy": "169413002", "Immunotherapy": "76334006",
+             "Breast_Reconstruction": "33496007"}
+sct_close = {"Radiation_Therapy": "108290001", "Surgery": "387713003", "Targeted_Therapy": "1255831008",
+             "Breast_Cancer_Screening": "268547008", "Family_History": "313102001"}
 loinc = {N("Estrogen_Receptor_Status"): "85337-4", N("Progesterone_Receptor_Status"): "85339-0", B("HER2_Expression"): "85319-2"}
 
 new_labels = {N("Disease"): "Disease", N("Health_Care_Activity"): "Health care activity", N("Clinical_Attribute"): "Clinical attribute",
@@ -212,9 +220,9 @@ L = ["@prefix owl: <http://www.w3.org/2002/07/owl#> .", "@prefix rdfs: <http://w
      "@prefix prov: <http://www.w3.org/ns/prov#> .", f"@prefix bconx: <{X}> .", f"@prefix ncit: <{NCIT}> .", ""]
 L += ["<https://daphnem329modise-cmd.github.io/bcon-extended/bcon-ext> a owl:Ontology ;",
       '    dcterms:title "BCON-Extended: a corrected and extended Breast Cancer Ontology for carcinoma data integration"@en ;',
-      '    dcterms:description "Derived from BCON v1.0 (Hui Zong, 2024, BioPortal). Keeps all 66 original BCON class IRIs, corrects modelling errors (see skos:changeNote, codes FIX-1 to FIX-8), adds labels, standards mappings (NCIt, LOINC, ICD-O-3), an upper level, object and data properties, and a patient-data layer used by the OncoKG knowledge graph."@en ;',
+      '    dcterms:description "Derived from BCON v1.0 (Hui Zong, 2024, BioPortal). Keeps all 66 original BCON class IRIs, corrects modelling errors (see skos:changeNote, codes FIX-1 to FIX-8), adds labels, standards mappings (NCIt, SNOMED CT, LOINC, ICD-O-3), an upper level, object and data properties, and a patient-data layer used by the OncoKG knowledge graph."@en ;',
       "    prov:wasDerivedFrom <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON> ;",
-      '    owl:versionInfo "1.0" .', ""]
+      '    owl:versionInfo "1.1" .', ""]
 L += ["bconx:icdo3Morphology a owl:AnnotationProperty ; rdfs:label \"ICD-O-3 morphology code\"@en .", ""]
 
 defs_by = {N(k): v for k, v in new_defs.items()}
@@ -229,6 +237,8 @@ for c in all_classes:
     if c[0] == "B" and c[1] in exact: parts.append(f"skos:exactMatch ncit:{exact[c[1]]}")
     if c[0] == "B" and c[1] in close: parts.append(f"skos:closeMatch ncit:{close[c[1]]}")
     if c[0] == "B" and c[1] in icdo: parts.append(f"bconx:icdo3Morphology {lit(icdo[c[1]])}")
+    if c[0] == "B" and c[1] in sct_exact: parts.append(f"skos:exactMatch <{SCT}{sct_exact[c[1]]}>")
+    if c[0] == "B" and c[1] in sct_close: parts.append(f"skos:closeMatch <{SCT}{sct_close[c[1]]}>")
     if c in loinc: parts.append(f"skos:closeMatch <{LOINC}{loinc[c]}>")
     if c[0] == "B": parts.append(f"rdfs:isDefinedBy <http://www.semanticweb.org/zonghui/ontologies/2024/0/BCON>")
     for note in change[c]: parts.append(f"skos:changeNote {lit(note)}@en")
@@ -333,7 +343,7 @@ m = [("Classes", len(orig_classes), len(all_classes)),
      ("Disjointness axioms", len(orig_dis), len(dis)),
      ("Object properties", 0, len(obj_props)), ("Data properties", 0, len(data_props)),
      ("Classes with rdfs:label", 0, len(all_classes)), ("Classes with definition", 0, len(defs_by)),
-     ("NCIt mappings", 0, len(exact) + len(close)), ("LOINC mappings", 0, len(loinc)), ("ICD-O-3 codes", 0, len(icdo)),
+     ("NCIt mappings", 0, len(exact) + len(close)), ("SNOMED CT mappings", 0, len(sct_exact) + len(sct_close)), ("LOINC mappings", 0, len(loinc)), ("ICD-O-3 codes", 0, len(icdo)),
      ("Documented corrections (change notes)", 0, txt.count("skos:changeNote"))]
 with open("metrics.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["Metric", "BCON v1.0", "BCON-Extended"]); w.writerows(m)
